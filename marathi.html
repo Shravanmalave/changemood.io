@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>थोडा शांत वेळ 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',sans-serif;}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1b1f3b,#000);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#eee;
+}
+
+.heart{
+  position:absolute;
+  font-size:18px;
+  opacity:0.35;
+  animation:float 18s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(110vh);opacity:0}
+  20%{opacity:0.4}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+.card{
+  width:92%;
+  max-width:460px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  border-radius:24px;
+  padding:32px;
+  text-align:center;
+  box-shadow:0 0 60px rgba(255,105,135,0.15);
+  animation:fadeIn 1.6s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.icon{font-size:34px;margin-bottom:12px;opacity:0.8;}
+
+.message{
+  font-size:17px;
+  line-height:1.8;
+  min-height:120px;
+}
+
+button{
+  margin-top:24px;
+  padding:11px 26px;
+  border:none;
+  border-radius:28px;
+  background:linear-gradient(45deg,#6c8cff,#9fa8ff);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 10px 25px rgba(120,140,255,0.35);
+}
+button:hover{transform:scale(1.05);}
+
+.footer{
+  margin-top:22px;
+  font-size:13px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const hearts=["❤️","💗","💖"];
+for(let i=0;i<24;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=14+Math.random()*10+"s";
+  h.style.fontSize=14+Math.random()*14+"px";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+  <div class="icon">🤍</div>
+
+  <div class="message" id="msg">
+    आज थोडं शांत वाटत असेल,<br>
+    तरी ते चुकीचं नाही.
+  </div>
+
+  <button onclick="nextMsg()">थोडं अजून 🤍</button>
+
+  <div class="footer">
+    Love you — Shravan
+  </div>
+</div>
+
+<script>
+const msgs=[
+  "आज थोडं शांत वाटत असेल,<br>तरी ते चुकीचं नाही.",
+  "सगळं ठीक असायलाच हवं असं नाही.",
+  "शांतपणा सुद्धा एक आधार असतो.",
+  "तुझं असणं पुरेसं आहे.",
+  "आज उत्तरांची गरज नाही.",
+  "हळू हळू सगळं मऊ होत जातं.",
+  "तू एकटी नाहीस.",
+  "मनाला थोडी विश्रांती दे."
+];
+
+let i=0;
+function nextMsg(){
+  const m=document.getElementById("msg");
+  m.style.opacity=0;
+  setTimeout(()=>{
+    i=(i+1)%msgs.length;
+    m.innerHTML=msgs[i];
+    m.style.opacity=1;
+  },350);
+}
+</script>
+
+</body>
+</html>
